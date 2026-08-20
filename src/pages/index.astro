@@ -1,0 +1,711 @@
+---
+import '../styles/global.css';
+
+const skillGroups = [
+  {
+    label: 'Core',
+    items: ['--javascript', '--typescript', '--html', '--css'],
+  },
+  {
+    label: 'Frameworks',
+    items: ['--react', '--nextjs', '--tailwindcss'],
+  },
+  {
+    label: 'Tools & Practices',
+    items: ['--git', '--github', '--vite', '--axios', '--nodejs-basics'],
+  },
+];
+
+const projects = [
+  {
+    path: '~/projects/students-database',
+    name: 'Students Database',
+    year: '2026',
+    stack: 'Next.js (App Router) · TypeScript',
+    desc: 'A multi-page app with dynamic [stdId] routing that renders individual student detail pages from a centralized data source, using async params typing and graceful not-found handling for invalid IDs.',
+    href: 'https://github.com/wasihasan41/React/tree/main/dynamic-routing-nextjs',
+  },
+  {
+    path: '~/projects/image-gallery',
+    name: 'Image Gallery App',
+    year: '2026',
+    stack: 'React · Vite · Tailwind CSS · Axios',
+    desc: 'A paginated image gallery that fetches from the Picsum Photos API via Axios, with a full-screen lightbox modal for previewing images and a dedicated component controlling pagination state.',
+    href: 'https://github.com/wasihasan41/React/tree/main/gallery-project',
+  },
+  {
+    path: '~/projects/notes-app',
+    name: 'Notes App',
+    year: '2026',
+    stack: 'React · Tailwind CSS',
+    desc: 'A two-panel notes app built with lifted state — one component adds notes through controlled form inputs, the other lists and deletes them with immutable array updates.',
+    href: 'https://github.com/wasihasan41/React/tree/main/notes-project',
+  },
+  {
+    path: '~/projects/snake-and-ladder',
+    name: 'Snake and Ladder',
+    year: '2025',
+    stack: 'HTML · CSS · JavaScript',
+    desc: 'A browser-based Snake and Ladder game with randomized dice rolls, dynamic player movement, and a responsive interactive board.',
+    href: 'https://github.com/wasihasan41/snake-Ladder',
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syed Wasi Hasan — Frontend Web Developer</title>
+    <meta name="description" content="Portfolio of Syed Wasi Hasan, a frontend web developer working with React, Next.js and TypeScript." />
+
+    <!-- Open Graph / social share preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Syed Wasi Hasan — Frontend Web Developer" />
+    <meta property="og:description" content="Portfolio of Syed Wasi Hasan, a frontend web developer working with React, Next.js and TypeScript." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://wasihasan.dev" />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Syed Wasi Hasan — Frontend Web Developer" />
+    <meta name="twitter:description" content="Portfolio of Syed Wasi Hasan, a frontend web developer working with React, Next.js and TypeScript." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="topbar">
+      <img
+        class="avatar"
+        src="/profile-image.jpeg"
+        alt="Syed Wasi Hasan"
+        
+      />
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="topbar-nav">
+        <svg class="icon-burger" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+
+      <nav class="topbar-nav" id="topbar-nav">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+        <a href="/cv">cv</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">resume ↗</a>
+      </nav>
+
+      <div class="topbar-social">
+        <a href="https://github.com/wasihasan41" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/wasihasan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="mailto:wasihasan41@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1.6 2 8.4 6.3L20.4 6H3.6zM3 7.9V18h18V7.9l-9 6.75L3 7.9z"/></svg>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.7 14.9A9 9 0 1 1 9.1 3.3a7 7 0 0 0 11.6 11.6z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="hero">
+      
+      <br>
+      <h1 class="name">Syed Wasi Hasan</h1>
+      <p class="role">Frontend Web Developer</p>
+      <p class="location">Dombivli, Mumbai</p>
+      <a class="resume-cta" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé →</a>
+    </header>
+
+    <main>
+      <section id="about" class="section">
+        <p class="eyebrow">~/about</p>
+        <p class="about-text">
+          I build frontend interfaces with React and Next.js, working through TypeScript,
+          dynamic routing, and API integration one project at a time. I like getting the
+          small details right — state that updates predictably, forms that feel responsive,
+          routes that handle the edge cases. Currently finishing a BCA and looking for a
+          frontend developer role where I can keep building things that ship.
+        </p>
+        <p class="about-text about-text-personal">
+          What keeps me hooked on frontend work is the feedback loop — I change one line and
+          the interface reacts instantly. That instant, visible payoff is what got me building
+          side projects in the first place, and it's still what excites me every time I open a
+          new codebase.
+        </p>
+      </section>
+
+      <section id="skills" class="section">
+        <p class="eyebrow">~/skills</p>
+        <div class="skill-groups">
+          {skillGroups.map((group) => (
+            <div class="skill-group">
+              <p class="skill-group-label">{group.label}</p>
+              <ul class="skill-list">
+                {group.items.map((s) => <li class="skill-tag">{s}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <p class="eyebrow">~/projects</p>
+        <div class="project-grid">
+          {projects.map((p) => (
+            <article class="project-card">
+              <p class="project-path">{p.path}</p>
+              <div class="project-head">
+                <h3>{p.name}</h3>
+                <span class="project-year">{p.year}</span>
+              </div>
+              <p class="project-stack">{p.stack}</p>
+              <p class="project-desc">{p.desc}</p>
+              <a class="project-link" href={p.href} target="_blank" rel="noopener noreferrer">
+                View source →
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <p class="eyebrow">~/contact</p>
+        <p class="contact-text">Open to frontend developer roles — reach out any time.</p>
+        <div class="contact-links">
+          <a href="mailto:wasihasan41@gmail.com">wasihasan41@gmail.com</a>
+          <a href="https://github.com/wasihasan41" target="_blank" rel="noopener noreferrer">github.com/wasihasan41</a>
+          <a href="https://linkedin.com/in/wasihasan" target="_blank" rel="noopener noreferrer">linkedin.com/in/wasihasan</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-connect">
+        <p class="footer-heading">Let's connect</p>
+        <p class="footer-desc">
+          Open to frontend developer roles and always happy to talk React, Next.js, or anything
+          in between — drop a message on any of these and I'll get back to you.
+        </p>
+        <div class="footer-links">
+          <a href="mailto:wasihasan41@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1.6 2 8.4 6.3L20.4 6H3.6zM3 7.9V18h18V7.9l-9 6.75L3 7.9z"/></svg>
+            <span>Email</span>
+          </a>
+          <a href="https://github.com/wasihasan41" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/wasihasan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+      <p class="footer-meta">© {new Date().getFullYear()} &nbsp Syed Wasi Hasan's portfolio.</p>
+    </footer>
+
+    <script>
+      const menuToggle = document.getElementById('menu-toggle');
+      const nav = document.getElementById('topbar-nav');
+
+      menuToggle?.addEventListener('click', () => {
+        const isOpen = nav?.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(!!isOpen));
+      });
+
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('open');
+          menuToggle?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem clamp(1.5rem, 6vw, 5rem);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);;
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-mono {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .topbar-nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .topbar-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.15s ease;
+  }
+
+  .topbar-nav a:hover {
+    color: var(--accent);
+  }
+
+  .resume-link {
+    color: var(--accent) !important;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .resume-link:hover {
+    background: var(--accent);
+    color: var(--bg) !important;
+  }
+
+  .topbar-social {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-left: 1.25rem;
+    color: var(--muted);
+  }
+
+  .topbar-social a {
+    color: var(--muted);
+    display: flex;
+    transition: color 0.15s ease;
+  }
+
+  .topbar-social a:hover {
+    color: var(--accent);
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .icon-moon {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon-moon {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 0.3rem;
+    cursor: pointer;
+  }
+
+  .icon-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-burger {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-position: top;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    display: block;
+  }
+
+  .hero {
+    padding: clamp(4rem, 12vw, 7rem) clamp(1.5rem, 6vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+    max-width: 900px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    line-height: 1.05;
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .cursor {
+    display: inline-block;
+    color: var(--accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .role {
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin: 0 0 0.25rem;
+    font-weight: 500;
+  }
+
+  .location {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 1.75rem;
+  }
+
+  .resume-cta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.65rem 1.2rem;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+
+  .resume-cta:hover {
+    background: var(--accent-bright);
+  }
+
+  .section {
+    padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.5rem, 6vw, 5rem);
+    max-width: 1000px;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-text {
+    max-width: 640px;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+
+  .about-text-personal {
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .skill-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--card-bg);
+    color: var(--accent);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .project-path {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+  }
+
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .project-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .project-year {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .project-stack {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin: 0.4rem 0 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    flex-grow: 1;
+  }
+
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    align-self: flex-start;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .project-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .contact-text {
+    font-size: 1.08rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .contact-links a {
+    text-decoration: none;
+    width: fit-content;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .contact-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .footer {
+    padding: 3rem clamp(1.5rem, 6vw, 5rem) 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-connect {
+    margin-bottom: 1.75rem;
+  }
+
+  .footer-heading {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin: 0 0 0.9rem;
+    color: var(--ink);
+  }
+
+  .footer-desc {
+    max-width: 480px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    border-color: var(--accent);
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle {
+      display: flex;
+      order: 3;
+    }
+
+    .topbar {
+      flex-wrap: wrap;
+    }
+
+    .topbar-mono {
+      order: 1;
+    }
+
+    .topbar-social {
+      order: 2;
+      margin-left: auto;
+    }
+
+    .topbar-nav {
+      order: 4;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease;
+    }
+
+    .topbar-nav.open {
+      max-height: 320px;
+      margin-top: 1rem;
+    }
+
+    .topbar-nav a {
+      width: 100%;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-link {
+      margin-top: 0.5rem;
+      width: fit-content;
+    }
+
+    .topbar-social {
+      gap: 0.6rem;
+    }
+
+    .footer-links {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .avatar {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
