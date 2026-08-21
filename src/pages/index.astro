@@ -182,18 +182,9 @@ const projects = [
         </div>
       </section>
 
-      <section id="contact" class="section contact">
-        <p class="eyebrow">~/contact</p>
-        <p class="contact-text">Open to frontend developer roles — reach out any time.</p>
-        <div class="contact-links">
-          <a href="mailto:wasihasan41@gmail.com">wasihasan41@gmail.com</a>
-          <a href="https://github.com/wasihasan41" target="_blank" rel="noopener noreferrer">github.com/wasihasan41</a>
-          <a href="https://linkedin.com/in/wasihasan" target="_blank" rel="noopener noreferrer">linkedin.com/in/wasihasan</a>
-        </div>
-      </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" id="contact">
       <div class="footer-connect">
         <p class="footer-heading">Let's connect</p>
         <p class="footer-desc">
@@ -576,31 +567,7 @@ const projects = [
     border-color: var(--accent);
   }
 
-  .contact-text {
-    font-size: 1.08rem;
-    margin: 0 0 1.25rem;
-  }
 
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-  }
-
-  .contact-links a {
-    text-decoration: none;
-    width: fit-content;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 2px;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .contact-links a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
 
   .footer {
     padding: 3rem clamp(1.5rem, 6vw, 5rem) 3rem;
