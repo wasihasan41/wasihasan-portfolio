@@ -82,12 +82,13 @@ const projects = [
   </head>
   <body>
     <div class="topbar">
-      <img
-        class="avatar"
-        src="/profile-image.jpeg"
-        alt="Syed Wasi Hasan"
-        
-      />
+      <div class="avatar-frame">
+        <img
+          class="avatar"
+          src="/profile-image.jpeg"
+          alt="Syed Wasi Hasan"
+        />
+      </div>
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="topbar-nav">
         <svg class="icon-burger" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -100,7 +101,7 @@ const projects = [
         <a href="#projects">projects</a>
         <a href="#contact">contact</a>
         <a href="/cv">cv</a>
-        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">resume ↗</a>
+        <a href="/SyedWasiHasan-Profile.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">resume ↗</a>
       </nav>
 
       <div class="topbar-social">
@@ -126,7 +127,7 @@ const projects = [
       <h1 class="name">Syed Wasi Hasan</h1>
       <p class="role">Frontend Web Developer</p>
       <p class="location">Dombivli, Mumbai</p>
-      <a class="resume-cta" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé →</a>
+      <a class="resume-cta" href="/SyedWasiHasan-Profile.pdf" target="_blank" rel="noopener noreferrer">Download résumé →</a>
     </header>
 
     <main>
@@ -135,15 +136,15 @@ const projects = [
         <p class="about-text">
           I build frontend interfaces with React and Next.js, working through TypeScript,
           dynamic routing, and API integration one project at a time. I like getting the
-          small details right — state that updates predictably, forms that feel responsive,
-          routes that handle the edge cases. Currently finishing a BCA and looking for a
-          frontend developer role where I can keep building things that ship.
+          small details right: state that updates predictably, forms that feel responsive,
+          and routes that handle edge cases properly. Currently finishing a BCA and looking
+          for a frontend developer role where I can keep building things that ship.
         </p>
         <p class="about-text about-text-personal">
-          What keeps me hooked on frontend work is the feedback loop — I change one line and
-          the interface reacts instantly. That instant, visible payoff is what got me building
-          side projects in the first place, and it's still what excites me every time I open a
-          new codebase.
+          What keeps me hooked on frontend work is the feedback loop. I change one line of
+          code and the interface reacts instantly. That instant, visible payoff is what got
+          me building side projects in the first place, and it's still what excites me every
+          time I open a new codebase.
         </p>
       </section>
 
@@ -253,7 +254,7 @@ const projects = [
     align-items: center;
     justify-content: space-between;
     padding: 1.1rem clamp(1.5rem, 6vw, 5rem);
-    background: color-mix(in srgb, var(--bg) 85%, transparent);;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--border);
   }
@@ -366,13 +367,20 @@ const projects = [
     display: block;
   }
 
-  .avatar {
+  .avatar-frame {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    object-position: top;
-    object-fit: cover;
+    overflow: hidden;
     border: 2px solid var(--border);
+  }
+  .avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 10%; 
+    transform: scale(2.2);     
+    transform-origin: 40% 10%; 
     display: block;
   }
 
@@ -703,7 +711,7 @@ const projects = [
   }
 
   @media (max-width: 600px) {
-    .avatar {
+    .avatar-frame {
       width: 40px;
       height: 40px;
     }
